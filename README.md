@@ -1,8 +1,15 @@
 # 棱镜库 · PrismVault
 
+[![Release](https://img.shields.io/github/v/release/zhangweijie03-gif/PrismVault?label=Download%20EXE&color=0a84ff)](https://github.com/zhangweijie03-gif/PrismVault/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
 > **Local-First, Zero-Copy Open-Source Media Asset Vault** for Video Editors, Visual Designers & Personal Photo Archives.
 >
 > **本地优先、原片零拷贝的轻量级开源媒体资产库** —— 专为影视剪辑师、视觉设计师与个人相册打造（MIT License）。
+
+### ⬇️ 下载独立桌面版 / Download Windows EXE
+- 👉 **官方下载页（Releases）**：**[https://github.com/zhangweijie03-gif/PrismVault/releases/latest](https://github.com/zhangweijie03-gif/PrismVault/releases/latest)**
+  - 下载 `PrismVault-v1.0.0-win-x64.zip` 解压后直接双击 **`PrismVault.exe`** 即可启动！
 
 ---
 

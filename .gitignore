@@ -17,6 +17,8 @@ models/
 # Rust / Tauri build artifacts
 desktop_tauri/target/
 desktop_tauri/gen/
+release/
+_build_release.py
 
 # OS
 .DS_Store
