@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>棱镜库 · PrismVault</title>
+<link rel="icon" type="image/png" href="/web/favicon.png">
+<link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-brand">
+    <img class="brand-logo" src="/web/favicon.png" alt="">
+    <select id="vaultSelect" class="vault-select" title="切换素材库 (Vault)"></select>
+    <button class="icon-btn" id="newVaultBtn" title="新建库 (Vault)">+</button>
+  </div>
+  <div class="tb-center">
+    <div class="search-pill">
+      <input id="qInput" placeholder="搜索文件名、目录、标签、备注… (Ctrl+K)" autocomplete="off">
+      <button class="clear-btn" id="qClear" hidden>×</button>
+    </div>
+  </div>
+  <div class="tb-right">
+    <button class="btn btn-sm" id="syncBtn" title="增量扫描更新">同步</button>
+    <button class="btn btn-sm btn-primary" id="exportHeaderBtn" title="一键导出当前选中或当前分类/精选夹">一键导出</button>
+    <button class="icon-btn" id="themeBtn" title="切换白天版 / 暗夜版">◐</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="side">
+    <div class="side-sec">
+      <div class="sec-head"><span>类型</span></div>
+      <div class="nav-list" id="mediaNav">
+        <button class="nav-item on" data-media=""><span>全部素材</span><span class="cnt" id="cntAll">0</span></button>
+        <button class="nav-item" data-media="video"><span>视频</span><span class="cnt" id="cntVideo">0</span></button>
+        <button class="nav-item" data-media="photo"><span>图片</span><span class="cnt" id="cntPhoto">0</span></button>
+        <button class="nav-item" data-media="design"><span>设计源文件 (PSD/SVG/PDF/字体)</span><span class="cnt" id="cntDesign">0</span></button>
+        <button class="nav-item" data-media="model3d"><span>3D 模型 (GLB/OBJ/STL)</span><span class="cnt" id="cntModel3d">0</span></button>
+        <button class="nav-item" data-media="audio"><span>音效 &amp; 音乐</span><span class="cnt" id="cntAudio">0</span></button>
+      </div>
+    </div>
+
+    <div class="side-sec">
+      <div class="sec-head"><span>智能文件夹</span></div>
+      <div class="nav-list" id="smartList"></div>
+    </div>
+
+    <div class="side-sec">
+      <div class="sec-head"><span>精选夹</span><button class="mini-btn" id="newColBtn">+ 新建</button></div>
+      <div class="nav-list" id="colList"></div>
+    </div>
+
+    <div class="side-sec">
+      <div class="sec-head"><span>按主色调筛图</span><button class="mini-btn" id="clearColorBtn" hidden>清除</button></div>
+      <div class="palette-bar" id="paletteBar"></div>
+    </div>
+
+    <div class="side-sec">
+      <div class="sec-head"><span>目录分类</span></div>
+      <div class="nav-list" id="catList"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="content-head">
+      <div class="ch-left">
+        <h1 id="viewTitle">全部素材</h1>
+        <span class="sub" id="viewSub">0 项</span>
+        <div class="preset-pills" id="presetPills"></div>
+      </div>
+      <div class="ch-right">
+        <div class="seg" id="layoutSeg">
+          <button data-l="grid169" class="on" title="16:9 影视网格">16:9</button>
+          <button data-l="masonry" title="原比例瀑布流（不裁剪海报/长图）">瀑布流</button>
+        </div>
+        <select id="sortSel" class="sort-sel">
+          <option value="day_desc">最新拍摄</option>
+          <option value="size_desc">体积最大</option>
+          <option value="dur_desc">时长最长</option>
+          <option value="name_asc">文件名</option>
+        </select>
+      </div>
+    </div>
+    <div id="grid" class="grid grid169"></div>
+    <div class="load-more-wrap"><button class="btn" id="moreBtn" hidden>加载更多</button></div>
+  </main>
+</div>
+
+<!-- 多选浮动操作条 -->
+<div class="float-bar" id="selBar" hidden>
+  <span>已选 <b id="selCount">0</b> 项</span>
+  <button class="btn btn-sm btn-primary" id="selExportBtn">一键导出所选</button>
+  <button class="btn btn-sm" id="selColBtn">加入精选夹</button>
+  <button class="btn btn-sm" id="selClearBtn">取消</button>
+</div>
+
+<!-- Quick Look 预览窗 -->
+<div class="modal-mask" id="qlModal" hidden>
+  <div class="ql-card">
+    <div class="ql-head">
+      <span id="qlTitle">—</span>
+      <div class="ql-acts">
+        <button class="btn btn-sm" id="qlSimilarBtn">找相似画面</button>
+        <button class="btn btn-sm" id="qlRevealBtn">定位文件夹</button>
+        <button class="btn btn-sm" id="qlOpenBtn">外部打开</button>
+        <button class="btn btn-sm btn-primary" id="qlExportBtn">导出</button>
+        <button class="icon-btn" id="qlClose">×</button>
+      </div>
+    </div>
+    <div class="ql-stage" id="qlStage"></div>
+    <div class="ql-foot" id="qlMeta"></div>
+  </div>
+</div>
+
+<!-- 一键导出弹窗 -->
+<div class="modal-mask" id="exportModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><span>一键导出项目 / 素材</span><button class="icon-btn" id="exportClose">×</button></div>
+    <div class="modal-body">
+      <div class="field"><label>导出范围</label><div class="hint-pill" id="exportScopeText">—</div></div>
+      <div class="field">
+        <label>导出方式</label>
+        <select id="exportMode">
+          <option value="hardlink">零空间硬链接（同盘秒出，适合本地剪映/PR/Figma）</option>
+          <option value="copy">完整文件拷贝（适合拷进移动硬盘 / 发给同事）</option>
+          <option value="zip">一键打包 ZIP（适合发客户 / 传网盘 / 微信）</option>
+        </select>
+      </div>
+      <div class="field"><label>导出名称</label><input id="exportName" placeholder="例如：2026项目交付素材"></div>
+      <div class="field"><label>目标目录（留空则自动建在同盘 PrismVault_Exports 下）</label><input id="exportDest" placeholder="例如：E:\PrismVault_Exports"></div>
+      <label class="chk-row"><input type="checkbox" id="exportTree"> 保持原有子文件夹目录结构</label>
+      <div class="modal-actions">
+        <button class="btn" id="exportCancel">取消</button>
+        <button class="btn btn-primary" id="exportSubmit">立即导出并打开位置</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 首次引导 / 新建库向导 -->
+<div class="modal-mask" id="onboardModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><span>欢迎使用 棱镜库 · PrismVault</span><button class="icon-btn" id="onboardClose">×</button></div>
+    <div class="modal-body">
+      <p class="ob-desc">本地优先、原片零拷贝——绝不复制或改动你的硬盘原文件。</p>
+      <div class="field"><label>库名称 (Vault)</label><input id="obName" placeholder="例如：我的设计库 / 家庭相册 / 剪辑片库" value="我的创意素材库"></div>
+      <div class="field">
+        <label>选择场景模板</label>
+        <select id="obTemplate">
+          <option value="creative">通用创意 / 设计师库（目录即分类 + 瀑布流 + PSD/SVG/PDF/字体/音效）</option>
+          <option value="video">影视剪辑 / 拍摄片库（16:9 网格 + 4K/60fps + 外部播放器）</option>
+          <option value="family">私人相册 / 家族影像库（EXIF 时间线 + 瀑布流回忆）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>要管理的本地文件夹路径（每行一个，可随时增删）</label>
+        <textarea id="obRoots" rows="3" placeholder="例如：&#10;D:\DesignAssets&#10;E:\VideoProjects"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="obSubmit">创建并开始扫描</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="/web/app.js"></script>
+</body>
+</html>

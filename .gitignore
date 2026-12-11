@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# User Vaults & Runtime Data (never commit personal media databases or caches)
+vaults/
+data/
+models/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Rust / Tauri build artifacts
+desktop_tauri/target/
+desktop_tauri/gen/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

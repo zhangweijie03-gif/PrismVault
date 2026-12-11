@@ -1,0 +1,11 @@
+# Core (lightweight, cross-platform)
+numpy>=1.24
+opencv-python-headless>=4.8
+
+# Optional design format previews (install as needed)
+psd-tools>=1.9          # MIT: Photoshop .psd composite preview without PS
+pypdfium2>=4.25         # Apache-2.0: PDF / Illustrator .ai preview
+Pillow>=10.0            # HPND: EXIF metadata & PSD helper
+
+# Optional offline AI visual search (CLIP ONNX)
+onnxruntime>=1.17

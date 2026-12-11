@@ -1,0 +1,19 @@
+[package]
+name = "prismvault-desktop"
+version = "1.0.0"
+description = "PrismVault — Local-First Zero-Copy Media Asset Vault Desktop Shell"
+edition = "2021"
+rust-version = "1.90"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "s"

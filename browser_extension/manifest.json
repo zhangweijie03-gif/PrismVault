@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "PrismVault 棱镜库 · 网页灵感采集",
+  "version": "1.0.0",
+  "description": "右键任意网页图片一键保存到本地棱镜库 (PrismVault)",
+  "permissions": ["contextMenus"],
+  "host_permissions": ["http://127.0.0.1:8788/*"],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
